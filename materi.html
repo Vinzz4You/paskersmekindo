@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link rel="icon" type="png" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Materi Anggota - Pasker Smekindo Blitar Doko</title>
@@ -14,108 +14,327 @@
   <link rel="stylesheet" href="style.css">
   
   <style>
+    :root {
+      --bg-dark: #050711;
+      --bg-card: rgba(13, 18, 42, 0.65);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --neon-blue: #2d5bff;
+      --neon-blue-glow: rgba(45, 91, 255, 0.35);
+      --neon-red: #ff272a;
+      --neon-red-glow: rgba(255, 39, 42, 0.35);
+      --text-muted: #94a3b8;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      font-family: var(--font-body);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+    .orb-blue {
+      width: 380px;
+      height: 380px;
+      background: var(--neon-blue);
+      top: 10%;
+      left: -80px;
+    }
+    .orb-red {
+      width: 350px;
+      height: 350px;
+      background: var(--neon-red);
+      bottom: 5%;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
     .welcome-section {
-      min-height: 85vh;
+      min-height: 90vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 120px 20px 60px 20px;
-      position: relative;
-    }
-
-    .welcome-card {
-      max-width: 900px;
-      width: 100%;
-      padding: 50px 40px;
-      text-align: center;
-      background: var(--bg-card);
-      border: 1.5px solid rgba(17, 17, 132, 0.4);
-      border-radius: 14px;
-      box-shadow: 0 0 35px rgba(17, 17, 132, 0.3), 0 0 15px rgba(255, 39, 42, 0.15);
+      padding: 115px 20px 60px 20px;
       position: relative;
       z-index: 2;
     }
 
-    .welcome-card h2 {
-      font-family: var(--font-heading);
-      font-size: 2.1rem;
-      color: #fff;
-      margin-bottom: 12px;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-    }
-
-    /* Styling Teks Sambutan Efek Ngetik */
-    .welcome-card p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      margin-bottom: 45px;
-      min-height: 30px; /* Menjaga tata letak stabil saat teks diketik */
-    }
-
-    .materi-menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 22px;
-    }
-
-    /* Tombol Navigasi Materi yang Lebih Menarik & Interaktif */
-    .materi-nav-btn {
-      background: linear-gradient(145deg, #090d1f, #0d1230);
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
-      padding: 28px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #fff;
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1.05rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
+    /* Glassmorphism Container */
+    .welcome-card {
+      max-width: 1020px;
+      width: 100%;
+      padding: 48px 40px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
       position: relative;
       overflow: hidden;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .materi-nav-btn i {
-      font-size: 2.2rem;
-      transition: transform 0.35s ease;
-    }
-
-    /* Efek Hover Keren pada Tombol */
-    .materi-nav-btn:hover {
-      background: var(--bg-card-hover);
-      border-color: #4a4aff;
-      box-shadow: 0 0 25px var(--neon-blue-glow), inset 0 0 15px rgba(34, 34, 255, 0.15);
-      transform: translateY(-6px) scale(1.02);
-    }
-
-    .materi-nav-btn:hover i {
-      transform: scale(1.15) translateY(-3px);
-    }
-
-    /* Efek Garis Neon di Bawah Tombol saat di-hover */
-    .materi-nav-btn::after {
+    /* Garis Aksen Atas Card */
+    .welcome-card::before {
       content: '';
       position: absolute;
-      bottom: 0;
+      top: 0;
       left: 0;
-      width: 100%;
+      right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--base-blue), var(--base-red));
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-red), transparent);
     }
 
-    .materi-nav-btn:hover::after {
+    .welcome-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .member-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(45, 91, 255, 0.15);
+      border: 1px solid rgba(45, 91, 255, 0.35);
+      color: #82a0ff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .member-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .welcome-card h2 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    /* Efek Ngetik + Kursor Berkedip */
+    .typing-wrapper {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: var(--neon-red);
+      margin-left: 4px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Grid Menu Materi */
+    .materi-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    /* Kartu Tombol Modern dengan Staggered Animation */
+    .materi-nav-btn {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: 18px;
+      background: rgba(15, 21, 48, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-decoration: none;
+      color: #fff;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(25px) scale(0.96);
+      transition: 
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+    }
+
+    /* Kelas aktif saat animasi masuk dipicu JS */
+    .materi-nav-btn.show-card {
+      animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardEntrance {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Efek Spotlight Kursor di Dalam Kartu */
+    .materi-nav-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        350px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 255, 255, 0.08),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .materi-nav-btn:hover::before {
       opacity: 1;
     }
 
+    /* Tema Warna Biru vs Merah pada Hover */
+    .materi-nav-btn.theme-blue:hover {
+      border-color: rgba(45, 91, 255, 0.65);
+      box-shadow: 0 12px 30px -8px var(--neon-blue-glow);
+      transform: translateY(-6px);
+    }
+
+    .materi-nav-btn.theme-red:hover {
+      border-color: rgba(255, 39, 42, 0.65);
+      box-shadow: 0 12px 30px -8px var(--neon-red-glow);
+      transform: translateY(-6px);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .theme-blue .icon-box {
+      background: rgba(45, 91, 255, 0.14);
+      color: #5b82ff;
+      border: 1px solid rgba(45, 91, 255, 0.25);
+    }
+
+    .theme-red .icon-box {
+      background: rgba(255, 39, 42, 0.14);
+      color: #ff5759;
+      border: 1px solid rgba(255, 39, 42, 0.25);
+    }
+
+    .materi-nav-btn:hover .icon-box {
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    .modul-number {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.25);
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+
+    .materi-nav-btn:hover .modul-number {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .card-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .card-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .card-footer-arrow {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .theme-blue:hover .card-footer-arrow {
+      color: #7999ff;
+      transform: translateX(4px);
+    }
+
+    .theme-red:hover .card-footer-arrow {
+      color: #ff6b6d;
+      transform: translateX(4px);
+    }
+
     @media (max-width: 768px) {
-      .welcome-card { padding: 35px 20px; }
-      .welcome-card h2 { font-size: 1.6rem; }
-      .welcome-card p { font-size: 0.95rem; }
+      .welcome-card { padding: 32px 20px; border-radius: 18px; }
+      .welcome-card h2 { font-size: 1.65rem; }
+      .typing-wrapper { font-size: 0.92rem; }
+      .materi-menu-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -130,122 +349,234 @@
       </a>
       <div class="nav-auth-buttons">
         <button onclick="logoutMember()" class="btn-nav-join">
-  <i class="fa-solid fa-right-from-bracket"></i> Keluar
-</button>
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </button>
       </div>
     </div>
   </header>
 
+  <!-- Cahaya Latar Ambient -->
+  <div class="ambient-orb orb-blue"></div>
+  <div class="ambient-orb orb-red"></div>
   <div class="hero-glow-bg"></div>
 
   <!-- KONTEN UTAMA -->
   <section class="welcome-section">
-    <div class="welcome-card card interactive-card">
-      <h2 id="member-welcome">Selamat Datang di Pasker Smekindo</h2>
-      <!-- Target untuk teks efek ngetik -->
-      <p id="typing-welcome-text"></p>
+    <div class="welcome-card">
+      <div class="welcome-header">
+        <div class="member-badge">
+          <span class="pulse-dot"></span> Portal Materi Siswa
+        </div>
+        <h2 id="member-welcome">Selamat Datang di Pasker Smekindo</h2>
+        <div class="typing-wrapper">
+          <span id="typing-welcome-text"></span><span class="typing-cursor"></span>
+        </div>
+      </div>
       
-      <div class="materi-menu-grid">
-        <a href="sejarahiks.html" class="materi-nav-btn">
-          <i class="fa-solid fa-landmark icon-blue"></i>
-          Sejarah IKS
+      <div class="materi-menu-grid" id="materi-grid">
+        <a href="sejarahiks.html" class="materi-nav-btn theme-blue">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fa-solid fa-landmark"></i></div>
+              <span class="modul-number">01</span>
+            </div>
+            <div class="card-content">
+              <h3>Sejarah IKS</h3>
+              <p>Asal-usul berdirinya perguruan dan perjalanan sejarah IKS.PI Kera Sakti.</p>
+            </div>
+          </div>
+          <div class="card-footer-arrow">
+            Pelajari Materi <i class="fa-solid fa-arrow-right"></i>
+          </div>
         </a>
-        <a href="pancaprasetya.html" class="materi-nav-btn">
-          <i class="fa-solid fa-scroll icon-red"></i>
-          Panca Prasetya
+
+        <a href="pancaprasetya.html" class="materi-nav-btn theme-red">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fa-solid fa-scroll"></i></div>
+              <span class="modul-number">02</span>
+            </div>
+            <div class="card-content">
+              <h3>Panca Prasetya</h3>
+              <p>Lima janji setia dan pedoman moral utama yang wajib dipegang setiap warga.</p>
+            </div>
+          </div>
+          <div class="card-footer-arrow">
+            Pelajari Materi <i class="fa-solid fa-arrow-right"></i>
+          </div>
         </a>
-        <a href="tingkatansabuk.html" class="materi-nav-btn">
-          <i class="fa-solid fa-award icon-blue"></i>
-          Tingkatan Sabuk
+
+        <a href="tingkatansabuk.html" class="materi-nav-btn theme-blue">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fa-solid fa-award"></i></div>
+              <span class="modul-number">03</span>
+            </div>
+            <div class="card-content">
+              <h3>Tingkatan Sabuk</h3>
+              <p>Urutan jenjang sabuk mulai dari siswa polos hingga tingkat warga/pendekar.</p>
+            </div>
+          </div>
+          <div class="card-footer-arrow">
+            Pelajari Materi <i class="fa-solid fa-arrow-right"></i>
+          </div>
         </a>
-        <a href="materidasar.html" class="materi-nav-btn">
-          <i class="fa-solid fa-shield-halved icon-red"></i>
-          Materi Dasar
+
+        <a href="materidasar.html" class="materi-nav-btn theme-red">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+              <span class="modul-number">04</span>
+            </div>
+            <div class="card-content">
+              <h3>Materi Dasar</h3>
+              <p>Teknik dasar kuda-kuda, pukulan, tendangan, serta jurus-jurus fundamental.</p>
+            </div>
+          </div>
+          <div class="card-footer-arrow">
+            Pelajari Materi <i class="fa-solid fa-arrow-right"></i>
+          </div>
         </a>
-        <a href="artisakral.html" class="materi-nav-btn">
-          <i class="fa-solid fa-shirt icon-blue"></i>
-          Arti Sakral IKSPI
+
+        <a href="artisakral.html" class="materi-nav-btn theme-blue">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fa-solid fa-shirt"></i></div>
+              <span class="modul-number">05</span>
+            </div>
+            <div class="card-content">
+              <h3>Arti Sakral IKSPI</h3>
+              <p>Makna filosofis di balik pakaian kebesaran dan atribut resmi perguruan.</p>
+            </div>
+          </div>
+          <div class="card-footer-arrow">
+            Pelajari Materi <i class="fa-solid fa-arrow-right"></i>
+          </div>
         </a>
-        <a href="keIKSan.html" class="materi-nav-btn">
-          <i class="fa-solid fa-book-open icon-red"></i>
-          Ke IKS an
+
+        <a href="keIKSan.html" class="materi-nav-btn theme-red">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fa-solid fa-book-open"></i></div>
+              <span class="modul-number">06</span>
+            </div>
+            <div class="card-content">
+              <h3>Ke-IKS-an</h3>
+              <p>Wawasan keorganisasian, etika persaudaraan, dan tata krama antar anggota.</p>
+            </div>
+          </div>
+          <div class="card-footer-arrow">
+            Pelajari Materi <i class="fa-solid fa-arrow-right"></i>
+          </div>
         </a>
-        <a href="artilambang.html" class="materi-nav-btn">
-          <i class="fa-solid fa-gem icon-blue"></i>
-          Arti lambang
+
+        <a href="artilambang.html" class="materi-nav-btn theme-blue">
+          <div>
+            <div class="card-top-row">
+              <div class="icon-box"><i class="fa-solid fa-gem"></i></div>
+              <span class="modul-number">07</span>
+            </div>
+            <div class="card-content">
+              <h3>Arti Lambang</h3>
+              <p>Penjabaran simbol, warna, dan filosofi mendalam pada badge IKS.PI Kera Sakti.</p>
+            </div>
+          </div>
+          <div class="card-footer-arrow">
+            Pelajari Materi <i class="fa-solid fa-arrow-right"></i>
+          </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Script untuk Efek Ngetik & Kursor Neon -->
+  <!-- Script Eksternal -->
   <script src="script.js"></script>
   <script>
-const TOKEN_KEY = "access_token";
+    const TOKEN_KEY = "access_token";
 
-function logoutMember() {
-  sessionStorage.removeItem(TOKEN_KEY);
-  window.location.replace("login.html");
-}
+    function logoutMember() {
+      sessionStorage.removeItem(TOKEN_KEY);
+      window.location.replace("login.html");
+    }
 
-async function initializeMember() {
-  const token = sessionStorage.getItem(TOKEN_KEY);
+    // Fungsi Animasi Tombol Muncul Satu per Satu (Staggered)
+    function animateCardsSequentially() {
+      const cards = document.querySelectorAll(".materi-nav-btn");
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add("show-card");
+        }, index * 110); // Jeda 110ms per tombol
+      });
+    }
 
-  if (!token) {
-    window.location.replace("login.html");
-    return;
-  }
-
-  try {
-    const response = await fetch("/api/me", {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
+    // Efek Spotlight Cahaya Mengikuti Kursor pada Setiap Kartu
+    document.querySelectorAll(".materi-nav-btn").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+      });
     });
 
-    const result = await response.json();
+    async function initializeMember() {
+      const token = sessionStorage.getItem(TOKEN_KEY);
 
-    if (!response.ok || !result.success) {
-      logoutMember();
-      return;
-    }
+      if (!token) {
+        window.location.replace("login.html");
+        return;
+      }
 
-    const member = result.member;
+      try {
+        const response = await fetch("/api/me", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
 
-    if (!["member", "admin"].includes(member?.role) ||
-        !member.is_active) {
-      logoutMember();
-      return;
-    }
+        const result = await response.json();
 
-    document.getElementById("member-welcome").textContent =
-      `Selamat Datang, ${member.full_name}!`;
+        if (!response.ok || !result.success) {
+          logoutMember();
+          return;
+        }
 
-    const textElement =
-      document.getElementById("typing-welcome-text");
+        const member = result.member;
 
-    const message =
-      "Disini ada beberapa materi dasar yang dapat kalian pelajari.";
+        if (!["member", "admin"].includes(member?.role) || !member.is_active) {
+          logoutMember();
+          return;
+        }
 
-    let charIndex = 0;
+        document.getElementById("member-welcome").textContent =
+          `Selamat Datang, ${member.full_name}!`;
 
-    function typeWriterWelcome() {
-      if (charIndex < message.length) {
-        textElement.textContent += message.charAt(charIndex);
-        charIndex++;
-        setTimeout(typeWriterWelcome, 45);
+        // Jalankan animasi kartu muncul satu per satu
+        animateCardsSequentially();
+
+        // Jalankan efek ketik
+        const textElement = document.getElementById("typing-welcome-text");
+        const message = "Silakan pilih modul materi dasar di bawah ini untuk mulai belajar.";
+        let charIndex = 0;
+
+        function typeWriterWelcome() {
+          if (charIndex < message.length) {
+            textElement.textContent += message.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeWriterWelcome, 38);
+          }
+        }
+
+        setTimeout(typeWriterWelcome, 300);
+
+      } catch (error) {
+        document.getElementById("member-welcome").textContent =
+          "Gagal memeriksa sesi. Silakan muat ulang halaman.";
       }
     }
 
-    setTimeout(typeWriterWelcome, 400);
-
-  } catch (error) {
-    document.getElementById("member-welcome").textContent =
-      "Gagal memeriksa sesi. Silakan muat ulang halaman.";
-  }
-}
-
-initializeMember();
-</script>
+    initializeMember();
+  </script>
 </body>
 </html>
